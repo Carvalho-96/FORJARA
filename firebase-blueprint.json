@@ -1,0 +1,194 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and progress",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "level": { "type": "number" },
+        "xp": { "type": "number" },
+        "streak": { "type": "number" },
+        "profile": { "type": "string" },
+        "objectives": { "type": "array", "items": { "type": "string" } },
+        "generalProgress": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["userId", "email"]
+    },
+    "Book": {
+      "title": "Book",
+      "description": "Book being read by user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "author": { "type": "string" },
+        "totalPages": { "type": "number" },
+        "pagesRead": { "type": "number" },
+        "status": { "type": "string", "enum": ["reading", "completed", "planning"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["userId", "title", "status"]
+    },
+    "ReadingSession": {
+      "title": "ReadingSession",
+      "description": "A single reading session",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "bookId": { "type": "string" },
+        "pagesRead": { "type": "number" },
+        "durationMinutes": { "type": "number" },
+        "summary": { "type": "string" },
+        "learnings": { "type": "string" },
+        "practicalApplication": { "type": "string" },
+        "date": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["userId", "bookId", "pagesRead", "date"]
+    },
+    "Summary": {
+      "title": "Summary",
+      "description": "A detailed summary of a section or book",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "bookId": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["userId", "bookId", "content"]
+    },
+    "Application": {
+      "title": "Application",
+      "description": "Practical application of knowledge extracted",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "bookId": { "type": "string" },
+        "task": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "completed"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["userId", "bookId", "task", "status"]
+    },
+    "ProgressReport": {
+      "title": "ProgressReport",
+      "description": "Weekly or period progress report",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "pagesRead": { "type": "number" },
+        "weeklyEvolution": { "type": "number" },
+        "streak": { "type": "number" },
+        "xp": { "type": "number" },
+        "consistency": { "type": "number" },
+        "evolutionScore": { "type": "number" },
+        "periodStart": { "type": "string" },
+        "periodEnd": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["userId", "pagesRead", "xp"]
+    },
+    "Streak": {
+      "title": "Streak",
+      "description": "Tracking user streak data",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "currentStreak": { "type": "number" },
+        "longestStreak": { "type": "number" },
+        "lastReadDate": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["userId", "currentStreak"]
+    },
+    "Achievement": {
+      "title": "Achievement",
+      "description": "Unlocked achievements",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "unlockedAt": { "type": "string" }
+      },
+      "required": ["userId", "title", "unlockedAt"]
+    },
+    "Trail": {
+      "title": "Trail",
+      "description": "Learning path or book sequence",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "completed"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["userId", "name"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Book review",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "bookId": { "type": "string" },
+        "rating": { "type": "number" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["userId", "bookId", "rating"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profile information"
+    },
+    "/books/{bookId}": {
+      "schema": { "$ref": "#/entities/Book" },
+      "description": "Books specific to each user"
+    },
+    "/reading_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ReadingSession" },
+      "description": "Reading sessions submitted by the user"
+    },
+    "/summaries/{summaryId}": {
+      "schema": { "$ref": "#/entities/Summary" },
+      "description": "Summaries of books or chapters"
+    },
+    "/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/Application" },
+      "description": "Practical application tasks derived from readings"
+    },
+    "/progress_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ProgressReport" },
+      "description": "Weekly progress reports"
+    },
+    "/streaks/{streakId}": {
+      "schema": { "$ref": "#/entities/Streak" },
+      "description": "User streak tracking data"
+    },
+    "/achievements/{achievementId}": {
+      "schema": { "$ref": "#/entities/Achievement" },
+      "description": "User achievements"
+    },
+    "/trails/{trailId}": {
+      "schema": { "$ref": "#/entities/Trail" },
+      "description": "Book learning paths or sequences"
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "User's book reviews"
+    }
+  }
+}

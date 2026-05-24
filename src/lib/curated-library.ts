@@ -1,0 +1,71 @@
+export const CATEGORIES = [
+  "Disciplina", 
+  "Foco", 
+  "Mentalidade", 
+  "Liderança", 
+  "Vendas", 
+  "Negócios"
+];
+
+export const curatedLibrary = [
+  {
+    id: "hb-atomicos",
+    title: "Hábitos Atômicos",
+    author: "James Clear",
+    category: "hábitos",
+    totalPages: 320,
+    description: "Um método fácil e comprovado de criar bons hábitos e se livrar dos maus.",
+    objective: "Construir sistemas que funcionam para você automaticamente em vez de apostar apenas na força de vontade.",
+    mission: "Implementar a regra dos 2 minutos em 3 áreas críticas da sua vida.",
+  },
+  {
+    id: "dw-focado",
+    title: "Trabalho Focado (Deep Work)",
+    author: "Cal Newport",
+    category: "foco",
+    totalPages: 296,
+    description: "Regras para o sucesso num mundo distraído.",
+    objective: "Treinar o cérebro para bloquear distrações e realizar trabalho cognitivamente exigente.",
+    mission: "Criar um bloco intocável de 2 horas diárias para execução profunda.",
+  },
+  {
+    id: "essencialismo",
+    title: "Essencialismo",
+    author: "Greg McKeown",
+    category: "execução",
+    totalPages: 272,
+    description: "A disciplinada busca por menos.",
+    objective: "Aprender a dizer não para quase tudo para focar no que realmente importa.",
+    mission: "Eliminar 3 compromissos não essenciais da sua agenda desta semana.",
+  },
+  {
+    id: "meditacoes",
+    title: "Meditações",
+    author: "Marco Aurélio",
+    category: "filosofia prática",
+    totalPages: 256,
+    description: "Reflexões pessoais do imperador romano sobre estoicismo.",
+    objective: "Desenvolver resiliência emocional e controle sobre as próprias reações.",
+    mission: "Praticar a visualização negativa antes de iniciar um projeto complexo.",
+  },
+  {
+    id: "extrema-propriedade",
+    title: "Responsabilidade Extrema",
+    author: "Jocko Willink & Leif Babin",
+    category: "liderança",
+    totalPages: 320,
+    description: "Como os Navy SEALs lideram e vencem.",
+    objective: "Adotar atitude de dono perante qualquer fracasso da equipe.",
+    mission: "Mapear a última falha e escrever o que VOCÊ poderia ter feito diferente.",
+  },
+  {
+    id: "psicologia-financeira",
+    title: "A Psicologia Financeira",
+    author: "Morgan Housel",
+    category: "mentalidade",
+    totalPages: 304,
+    description: "Lições atemporais sobre fortuna, ganância e felicidade.",
+    objective: "Entender que o sucesso financeiro depende mais do comportamento do que da inteligência analítica.",
+    mission: "Automatizar um aporte e eliminar o consumo de notícias financeiras diárias.",
+  }
+];

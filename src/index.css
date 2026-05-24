@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Space+Grotesk:wght@400;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-background: #030303;
+  --color-foreground: #FAFAFA;
+  --color-card: #0A0A0A;
+  --color-card-foreground: #FAFAFA;
+  --color-popover: #0A0A0A;
+  --color-popover-foreground: #FAFAFA;
+  --color-primary: #FFFFFF;
+  --color-primary-foreground: #000000;
+  --color-secondary: #1F1F1F;
+  --color-secondary-foreground: #FAFAFA;
+  --color-muted: #141414;
+  --color-muted-foreground: #A1A1AA;
+  --color-accent: #1F1F1F;
+  --color-accent-foreground: #FAFAFA;
+  --color-border: #222222;
+  --color-input: #222222;
+  --color-ring: #FFFFFF;
+  --radius: 0.5rem;
+  
+  /* LIQUID UI THEME INJECTION */
+  --color-orange-400: var(--theme-secondary, #fb923c);
+  --color-orange-500: var(--theme-primary, #f97316);
+  --color-orange-600: var(--theme-primary-dark, #ea580c);
+  --color-orange-900: var(--theme-dim, #7c2d12);
+
+  --font-sans: var(--theme-font-sans, "Inter", ui-sans-serif, system-ui, sans-serif);
+  --font-mono: var(--theme-font-mono, "JetBrains Mono", ui-monospace, SFMono-Regular, monospace);
+}
+
+@layer base {
+  :root {
+    transition: background-color 0.8s ease-in-out, 
+                border-color 0.8s ease-in-out,
+                box-shadow 0.8s ease-in-out;
+  }
+  
+  .transition-theme * {
+    transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 500ms;
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Custom Webkit scrollbar for premium feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted-foreground);
+}
+
+.markdown-body {
+  color: inherit;
+  font-size: 0.875rem;
+}
+.markdown-body p {
+  margin-bottom: 0.75em;
+}
+.markdown-body p:last-child {
+  margin-bottom: 0;
+}
+.markdown-body strong {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+.markdown-body ul {
+  list-style-type: disc;
+  padding-left: 1.5em;
+  margin-bottom: 0.75em;
+}
+.markdown-body li {
+  margin-bottom: 0.25em;
+}
